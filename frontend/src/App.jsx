@@ -46,11 +46,11 @@ function App() {
   // ==========================================
   const [activePage, setActivePage] = useState("dashboard");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(
-    () => localStorage.getItem("tv_sidebar_collapsed") === "true"
+    () => localStorage.getItem("tv_sidebar_collapsed") === "true",
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [defaultViewMode, setDefaultViewMode] = useState(
-    () => localStorage.getItem("tv_default_view") || "grid"
+    () => localStorage.getItem("tv_default_view") || "grid",
   );
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -99,7 +99,7 @@ function App() {
   }, [sharedDocuments]);
 
   const API_URL = (
-    import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"
+    import.meta.env.VITE_API_URL || "https://trustvault-4-opt8.onrender.com"
   ).replace(/\/+$/, "");
 
   const pushAlert = useCallback((text, type = "info") => {
@@ -181,15 +181,14 @@ function App() {
       return data.detail;
     }
     if (data && Array.isArray(data.detail) && data.detail.length > 0) {
-      return data.detail
-        .map((item) => item?.msg || "Invalid input")
-        .join("; ");
+      return data.detail.map((item) => item?.msg || "Invalid input").join("; ");
     }
     if (status === 401) return "Invalid email or password.";
     if (status === 503) {
       return "Database service is temporarily unavailable. Please try again.";
     }
-    if (status >= 500) return "Server error occurred while processing your request.";
+    if (status >= 500)
+      return "Server error occurred while processing your request.";
     return fallback;
   };
 
@@ -227,7 +226,7 @@ function App() {
 
       if (!response.ok) {
         throw new Error(
-          formatApiError(data, response.status, "Authentication failed.")
+          formatApiError(data, response.status, "Authentication failed."),
         );
       }
 
@@ -258,7 +257,7 @@ function App() {
     } catch (error) {
       if (error instanceof TypeError) {
         setMessage(
-          `Cannot reach TrustVault backend (${API_URL}). Verify FastAPI is running and CORS allows ${window.location.origin}.`
+          `Cannot reach TrustVault backend (${API_URL}). Verify FastAPI is running and CORS allows ${window.location.origin}.`,
         );
       } else {
         setMessage(error.message || "Authentication failed.");
@@ -279,7 +278,7 @@ function App() {
       }
 
       const docsWithShares = docsList.filter(
-        (d) => (d.active_share_count ?? 1) > 0
+        (d) => (d.active_share_count ?? 1) > 0,
       );
       if (!docsWithShares.length) {
         setOutgoingShares([]);
@@ -301,12 +300,12 @@ function App() {
           } catch {
             return [];
           }
-        })
+        }),
       );
 
       setOutgoingShares(results.flat());
     },
-    [API_URL]
+    [API_URL],
   );
 
   const fetchMyDocuments = useCallback(async () => {
@@ -406,7 +405,7 @@ function App() {
         result.valid
           ? `Audit chain verified (${result.total_records} records).`
           : "Audit chain tampering detected!",
-        result.valid ? "success" : "danger"
+        result.valid ? "success" : "danger",
       );
     } catch (error) {
       pushAlert(error.message || "Audit verification failed.", "danger");
@@ -471,7 +470,7 @@ function App() {
           if (Number.isInteger(requestedId) && requestedId > 0) {
             const ownedMatch = myList.find((d) => Number(d.id) === requestedId);
             const sharedMatch = sharedList.find(
-              (d) => Number(d.id) === requestedId
+              (d) => Number(d.id) === requestedId,
             );
             if (ownedMatch) {
               setActiveDocument({ ...ownedMatch, permission: "owner" });
@@ -581,14 +580,16 @@ function App() {
           const reason =
             payload.reason || "Access revoked by the document owner.";
           const knownDoc = sharedDocumentsRef.current.find(
-            (d) => Number(d.id) === revokedId
+            (d) => Number(d.id) === revokedId,
           );
 
           setSharedDocuments((prev) =>
-            prev.filter((item) => Number(item.id) !== revokedId)
+            prev.filter((item) => Number(item.id) !== revokedId),
           );
           setRevokedSessionDocs((prev) => {
-            const filtered = prev.filter((item) => Number(item.id) !== revokedId);
+            const filtered = prev.filter(
+              (item) => Number(item.id) !== revokedId,
+            );
             return [
               {
                 id: revokedId,
@@ -601,7 +602,7 @@ function App() {
 
           pushAlert(
             `Access revoked for "${knownDoc?.filename || `Document #${revokedId}`}".`,
-            "danger"
+            "danger",
           );
 
           if (
@@ -619,7 +620,7 @@ function App() {
           const updatedId = Number(payload.document_id);
           void fetchSharedDocuments();
           setRevokedSessionDocs((prev) =>
-            prev.filter((item) => Number(item.id) !== updatedId)
+            prev.filter((item) => Number(item.id) !== updatedId),
           );
           if (
             activeDocumentRef.current &&
@@ -629,14 +630,14 @@ function App() {
             setActiveDocument((prev) =>
               prev && Number(prev.id) === updatedId
                 ? { ...prev, permission: payload.permission }
-                : prev
+                : prev,
             );
           }
           pushAlert(
             `Document #${updatedId} shared with ${String(
-              payload.permission || "view"
+              payload.permission || "view",
             ).toUpperCase()} permission.`,
-            "info"
+            "info",
           );
         }
       };
@@ -679,7 +680,11 @@ function App() {
   // ==========================================
   // DOCUMENT ACTIONS (SHARE, REVOKE, DELETE, VIEW, DOWNLOAD)
   // ==========================================
-  const handleShareSubmit = async ({ documentId, recipientEmail, permission }) => {
+  const handleShareSubmit = async ({
+    documentId,
+    recipientEmail,
+    permission,
+  }) => {
     const token = localStorage.getItem("access_token");
     if (!token) {
       handleLogout();
@@ -707,12 +712,15 @@ function App() {
         return false;
       }
       if (!response.ok) {
-        throw new Error(formatApiError(data, response.status, "Sharing failed."));
+        throw new Error(
+          formatApiError(data, response.status, "Sharing failed."),
+        );
       }
 
       pushAlert(
-        data.message || `Shared with ${recipientEmail} (${permission.toUpperCase()}).`,
-        "success"
+        data.message ||
+          `Shared with ${recipientEmail} (${permission.toUpperCase()}).`,
+        "success",
       );
       await refreshAllData();
       return true;
@@ -750,7 +758,9 @@ function App() {
         return;
       }
       if (!response.ok) {
-        throw new Error(formatApiError(data, response.status, "Revoke failed."));
+        throw new Error(
+          formatApiError(data, response.status, "Revoke failed."),
+        );
       }
 
       pushAlert("Access revoked immediately.", "success");
@@ -779,7 +789,9 @@ function App() {
         return;
       }
       if (!response.ok) {
-        throw new Error(formatApiError(data, response.status, "Delete failed."));
+        throw new Error(
+          formatApiError(data, response.status, "Delete failed."),
+        );
       }
 
       pushAlert(`Deleted "${doc.filename}".`, "success");
@@ -812,12 +824,12 @@ function App() {
   const handleViewerAccessRevoked = useCallback(
     (revokedDocId, reason) => {
       setSharedDocuments((prev) =>
-        prev.filter((item) => Number(item.id) !== Number(revokedDocId))
+        prev.filter((item) => Number(item.id) !== Number(revokedDocId)),
       );
       pushAlert(reason || "Access revoked by the document owner.", "danger");
       void fetchSharedDocuments();
     },
-    [fetchSharedDocuments, pushAlert]
+    [fetchSharedDocuments, pushAlert],
   );
 
   const handleDownloadDocument = async (doc) => {
@@ -847,7 +859,7 @@ function App() {
           await fetchMyDocuments();
         }
         throw new Error(
-          `HTTP ${response.status}: ${errData.detail || "Download rejected."}`
+          `HTTP ${response.status}: ${errData.detail || "Download rejected."}`,
         );
       }
 
@@ -944,11 +956,7 @@ function App() {
               />
             </div>
 
-            <button
-              className="tv-auth-submit"
-              type="submit"
-              disabled={loading}
-            >
+            <button className="tv-auth-submit" type="submit" disabled={loading}>
               {loading
                 ? "Please wait..."
                 : isLogin
@@ -995,8 +1003,7 @@ function App() {
           wsConnected={wsConnected}
           revokedReason={
             revokedViewerNotice &&
-            Number(revokedViewerNotice.documentId) ===
-              Number(activeDocument.id)
+            Number(revokedViewerNotice.documentId) === Number(activeDocument.id)
               ? revokedViewerNotice.reason
               : null
           }
@@ -1057,7 +1064,7 @@ function App() {
           onDownloadDocument={handleDownloadDocument}
           onDismissRevokedItem={(id) =>
             setRevokedSessionDocs((prev) =>
-              prev.filter((item) => Number(item.id) !== Number(id))
+              prev.filter((item) => Number(item.id) !== Number(id)),
             )
           }
         />
