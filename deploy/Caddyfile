@@ -1,0 +1,20 @@
+# Production HTTPS Reverse Proxy configuration for TrustVault (Caddy)
+# Replace trustvault.example.com with your public domain name.
+# Caddy automatically provisions and renews Let's Encrypt TLS certificates.
+
+trustvault.example.com {
+    encode gzip
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Frame-Options "DENY"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+
+    request_body {
+        max_size 11MB
+    }
+
+    reverse_proxy 127.0.0.1:8080
+}

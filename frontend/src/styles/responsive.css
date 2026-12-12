@@ -1,0 +1,143 @@
+@media (max-width: 1320px) {
+  .tv-overview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1120px) {
+  .tv-dash-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tv-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tv-settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .tv-sidebar {
+    width: 82px;
+  }
+
+  .tv-sidebar .tv-brand-text,
+  .tv-sidebar .tv-nav-item span,
+  .tv-sidebar .tv-sidebar-security-card,
+  .tv-sidebar .tv-user-meta,
+  .tv-sidebar .tv-sidebar-copyright,
+  .tv-sidebar .tv-logout-btn span {
+    display: none;
+  }
+
+  .tv-sidebar .tv-nav-item {
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .tv-main-wrapper {
+    margin-left: 82px;
+  }
+
+  .tv-general-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .tv-sidebar {
+    transform: translateX(-100%);
+    width: 264px;
+  }
+
+  .tv-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .tv-sidebar.mobile-open .tv-brand-text,
+  .tv-sidebar.mobile-open .tv-nav-item span,
+  .tv-sidebar.mobile-open .tv-sidebar-security-card,
+  .tv-sidebar.mobile-open .tv-user-meta,
+  .tv-sidebar.mobile-open .tv-sidebar-copyright,
+  .tv-sidebar.mobile-open .tv-logout-btn span {
+    display: flex;
+  }
+
+  .tv-sidebar.mobile-open .tv-nav-item {
+    justify-content: flex-start;
+    padding: 11px 14px;
+  }
+
+  .tv-sidebar.collapsed {
+    width: 264px;
+  }
+
+  .tv-sidebar-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 31, 70, 0.5);
+    z-index: 35;
+  }
+
+  .tv-main-wrapper,
+  .tv-main-wrapper.sidebar-collapsed {
+    margin-left: 0;
+  }
+
+  .tv-mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .tv-collapse-btn {
+    display: none;
+  }
+
+  .tv-navbar {
+    padding: 0 16px;
+  }
+
+  .tv-search-box {
+    display: none;
+  }
+
+  .tv-ws-pill span.tv-ws-text,
+  .tv-profile-meta {
+    display: none;
+  }
+
+  .tv-content {
+    padding: 16px 14px 30px;
+  }
+
+  .tv-hero-art {
+    display: none;
+  }
+
+  .tv-overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tv-general-grid,
+  .tv-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tv-dropdown-menu {
+    width: min(320px, calc(100vw - 24px));
+    right: -40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tv-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tv-system-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
