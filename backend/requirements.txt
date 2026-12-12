@@ -9,4 +9,4 @@ email-validator
 passlib[bcrypt]
 python-jose[cryptography]
 python-multipart
-psycopg2-binary==2.9.10
+psycopg[binary]>=3.1
